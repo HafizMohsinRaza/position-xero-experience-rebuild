@@ -1,46 +1,116 @@
-import {starts} from './data'
-import type {createScene} from './scene'
-const clamp=(v:number)=>Math.max(0,Math.min(1,v))
-export function animate(root:HTMLElement){
-const canvas=root.querySelector('canvas')!
-const panes=Array.from(root.querySelectorAll<HTMLElement>('[data-pane]'))
-const cards=Array.from(root.querySelectorAll<HTMLElement>('.preview'))
-const steps=Array.from(root.querySelectorAll<HTMLButtonElement>('.steps button'))
-const light=root.querySelector<HTMLElement>('.light')!
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let scene:ReturnType<typeof createScene>,disposed=false,frame=0,t=0,x=0,y=0,mx=0,my=0
-function progress(){return scrollY/(root.offsetHeight/starts[6])}
-function update(){
-frame=0
-const dest=progress(),snap=reduced.matches||Math.abs(dest-t)>3
-t+= (dest-t)*(snap?1:.18)
-x+=(mx-x)*.12;y+=(my-y)*.12
-const white=clamp((t-10)*1.5)-clamp((t-18.6)*1.5)
-light.style.clipPath='polygon(0 '+(100-120*white)+'%,100% '+(120-120*white)+'%,100% 100%,0 100%)'
-root.classList.toggle('pale',white>.7)
-steps.forEach((b,i)=>b.classList.toggle('current',t>=starts[i]&&t<starts[i+1]))
-for(const p of panes){
-const [a,b]=p.dataset.pane!.split(',').map(Number)
-const f=Math.min(clamp((t-a)/.45),clamp((b-t)/.45))
-p.style.opacity=String(f);p.inert=f<.45;p.style.visibility=f?'visible':'hidden'
-p.style.translate=reduced.matches?'none':'0 '+((t<a+.45?1:-1)*(1-f)*65)+'px'
-}
-cards.forEach((card,i)=>{
-const offset=i-(t-4.05)/.9
-card.style.transform='translateX('+offset*112+'%) translateZ('+(-Math.abs(offset)*120)+'px) rotateY('+Math.max(-55,Math.min(55,-offset*29))+'deg)'
-card.style.opacity=String(clamp(1.4-Math.abs(offset)*.75))
-card.inert=Math.abs(offset)>.55
-})
-if(t<27.83&&white<1)scene?.draw(t,x,y)
-if(Math.abs(t-dest)+Math.abs(mx-x)+Math.abs(my-y)>.001)schedule()
-}
-function schedule(){if(!frame&&!disposed)frame=requestAnimationFrame(update)}
-function pointer(e:PointerEvent){if(!reduced.matches&&e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;schedule()}}
-function resize(){scene?.resize();t=progress();schedule()}
-function jump(i:number){window.scrollTo({top:(starts[i]+.52)*root.offsetHeight/starts[6],behavior:reduced.matches?'instant':'smooth'})}
-steps.forEach((b,i)=>b.onclick=()=>jump(i))
-resize()
-import('./scene').then(mod=>{if(disposed)return;scene=mod.createScene(canvas);if(scene)root.classList.add('ready');schedule()}).catch(()=>root.classList.add('fallback'))
-window.addEventListener('scroll',schedule);window.addEventListener('resize',resize);window.addEventListener('pointermove',pointer);canvas.addEventListener('webglcontextrestored',resize)
-return ()=>{disposed=true;cancelAnimationFrame(frame);scene?.dispose();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',pointer);canvas.removeEventListener('webglcontextrestored',resize)}
+import { starts } from "./data";
+import type { createScene } from "./scene";
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
+export function animate(root: HTMLElement) {
+  const canvas = root.querySelector("canvas")!;
+  const panes = Array.from(root.querySelectorAll<HTMLElement>("[data-pane]"));
+  const cards = Array.from(root.querySelectorAll<HTMLElement>(".preview"));
+  const steps = Array.from(
+    root.querySelectorAll<HTMLButtonElement>(".steps button"),
+  );
+  const light = root.querySelector<HTMLElement>(".light")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let scene: ReturnType<typeof createScene>,
+    disposed = false,
+    frame = 0,
+    t = 0,
+    x = 0,
+    y = 0,
+    mx = 0,
+    my = 0;
+  function progress() {
+    return scrollY / (root.offsetHeight / starts[6]);
+  }
+  function update() {
+    frame = 0;
+    const dest = progress(),
+      snap = reduced.matches || Math.abs(dest - t) > 3;
+    t += (dest - t) * (snap ? 1 : 0.18);
+    x += (mx - x) * 0.12;
+    y += (my - y) * 0.12;
+    const white = clamp((t - 10) * 1.5) - clamp((t - 19.55) * 1.5);
+    light.style.clipPath =
+      "polygon(0 " +
+      (100 - 120 * white) +
+      "%,100% " +
+      (120 - 120 * white) +
+      "%,100% 100%,0 100%)";
+    root.classList.toggle("pale", white > 0.7);
+    steps.forEach((b, i) =>
+      b.classList.toggle("current", t >= starts[i] && t < starts[i + 1]),
+    );
+    for (const p of panes) {
+      const [a, b] = p.dataset.pane!.split(",").map(Number);
+      const duration = p.matches(".work,.service,.method,.tool") ? 0.2 : 0.45;
+      const f = Math.min(clamp((t - a) / duration), clamp((b - t) / duration));
+      p.style.opacity = String(f);
+      p.inert = f < 0.45;
+      p.style.visibility = f ? "visible" : "hidden";
+      p.style.translate = reduced.matches
+        ? "none"
+        : "0 " + (t < a + duration ? 1 : -1) * (1 - f) * 65 + "px";
+    }
+    cards.forEach((card, i) => {
+      const offset = i - (t - 4.05) / 0.9;
+      card.style.transform =
+        "translateX(" +
+        offset * 112 +
+        "%) translateZ(" +
+        -Math.abs(offset) * 120 +
+        "px) rotateY(" +
+        Math.max(-55, Math.min(55, -offset * 29)) +
+        "deg)";
+      card.style.opacity = String(clamp(1.4 - Math.abs(offset) * 0.75));
+      card.inert = Math.abs(offset) > 0.55;
+    });
+    if (t < 27.83 && white < 1) scene?.draw(t, x, y);
+    if (Math.abs(t - dest) + Math.abs(mx - x) + Math.abs(my - y) > 0.001)
+      schedule();
+  }
+  function schedule() {
+    if (!frame && !disposed) frame = requestAnimationFrame(update);
+  }
+  function pointer(e: PointerEvent) {
+    if (!reduced.matches && e.pointerType === "mouse") {
+      mx = e.clientX / innerWidth - 0.5;
+      my = e.clientY / innerHeight - 0.5;
+      schedule();
+    }
+  }
+  function resize() {
+    scene?.resize();
+    t = progress();
+    schedule();
+  }
+  function jump(i: number) {
+    window.scrollTo({
+      top:
+        ([1.65, 4.05, 11.15, 13.4, 16.4, 21.4][i] * root.offsetHeight) /
+        starts[6],
+      behavior: reduced.matches ? "instant" : "smooth",
+    });
+  }
+  steps.forEach((b, i) => (b.onclick = () => jump(i)));
+  resize();
+  import("./scene")
+    .then((mod) => {
+      if (disposed) return;
+      scene = mod.createScene(canvas);
+      if (scene) root.classList.add("ready");
+      schedule();
+    })
+    .catch(() => root.classList.add("fallback"));
+  window.addEventListener("scroll", schedule);
+  window.addEventListener("resize", resize);
+  window.addEventListener("pointermove", pointer);
+  canvas.addEventListener("webglcontextrestored", resize);
+  return () => {
+    disposed = true;
+    cancelAnimationFrame(frame);
+    scene?.dispose();
+    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("resize", resize);
+    window.removeEventListener("pointermove", pointer);
+    canvas.removeEventListener("webglcontextrestored", resize);
+  };
 }

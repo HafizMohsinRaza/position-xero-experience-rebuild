@@ -1,0 +1,61 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+fs.mkdirSync("qa/motion", { recursive: true });
+const browser = await chromium.launch({
+  args: ["--enable-unsafe-swiftshader"],
+});
+try {
+  const p = await browser.newPage({ viewport: { width: 900, height: 600 } });
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text().slice(0, 400));
+  });
+  await p.goto(
+    (process.env.BASE_URL || "http://127.0.0.1:3000") + "/experience",
+  );
+  await p.waitForSelector(".ready");
+  await p.waitForTimeout(6800);
+  const ink = () =>
+    p.evaluate(() => {
+      const c = document.querySelector(".binary");
+      return c
+        .getContext("2d")
+        .getImageData(0, 0, c.width, c.height)
+        .data.some((v) => v > 0);
+    });
+  await p.mouse.move(170, 160);
+  await p.mouse.move(450, 220, { steps: 6 });
+  await p.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => resolve())),
+  );
+  assert(await ink());
+  await p.evaluate(async () => {
+    const c = document.querySelector(".binary");
+    if (getComputedStyle(c).pointerEvents !== "none")
+      throw Error("blocked links");
+  });
+  await p.waitForTimeout(1600);
+  assert(!(await ink()));
+  for (const y of [145, 180, 400, 0]) {
+    await p.evaluate((y) => scrollTo(0, y), y);
+    await p.waitForTimeout(1800);
+    assert(
+      !(
+        (await p.locator(".hero").isVisible()) &&
+        (await p.locator(".offer").isVisible())
+      ),
+    );
+    await p.screenshot({ path: "qa/motion/" + y + ".png" });
+  }
+  assert(await p.locator(".hero").isVisible());
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  await p.mouse.move(100, 180);
+  await p.waitForTimeout(250);
+  assert(!(await ink()));
+  assert.deepEqual(errors, []);
+  console.log("Hero motion checks passed");
+} finally {
+  await browser.close();
+}

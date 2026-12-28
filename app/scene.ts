@@ -68,6 +68,7 @@ export function createScene(canvas: HTMLCanvasElement) {
   const size = new T.Vector2();
   const typeWall = buildWall();
   const shared = {
+    motion: { value: 1 },
     age: { value: 0 },
     pull: { value: 0 },
     span: { value: 1 },
@@ -130,7 +131,15 @@ export function createScene(canvas: HTMLCanvasElement) {
   resize();
   return {
     resize,
-    draw(t: number, x: number, y: number, movingSlowly: boolean, age: number) {
+    draw(
+      t: number,
+      x: number,
+      y: number,
+      movingSlowly: boolean,
+      age: number,
+      reduced: boolean,
+    ) {
+      shared.motion.value = reduced ? 0 : 1;
       // Reduce fragment load only during sequences of slow frames.
       const requested = movingSlowly || age < 4 ? 0.62 : 1;
       if (quality !== requested) {
@@ -143,6 +152,9 @@ export function createScene(canvas: HTMLCanvasElement) {
       const pull = (shared.pull.value =
         1 - T.MathUtils.smootherstep(age, 2.65, 6.35));
       const u = T.MathUtils.smoothstep(t, 0.12, 0.64);
+      const arc = reduced
+        ? 0
+        : Math.PI * 2 * T.MathUtils.smootherstep(t, 0, 1.36);
       const leave = 1 - T.MathUtils.smoothstep(t, 2.42, 3.55);
       const tilt = T.MathUtils.smoothstep(t, 0.12, 1.36) * leave;
       const a = camera.aspect,
@@ -156,8 +168,8 @@ export function createScene(canvas: HTMLCanvasElement) {
       shared.span.value =
         (phone ? a * 0.63 : Math.min(1.06, a * 0.9)) * (1 + pull * 0.99);
       camera.position.set(
-        x * 0.025,
-        y * 0.02,
+        x * 0.025 + Math.sin(arc) * 0.105,
+        y * 0.02 + (1 - Math.cos(arc)) * 0.045,
         1.207 + 0.054 * finalScale + Math.min(t, 4) * 0.04 - 0.52 * pull,
       );
       camera.lookAt(0, 0, 0);

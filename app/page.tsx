@@ -48,6 +48,11 @@ export default function Home() {
         <div className="stage">
           <div className="backup">XERO</div>
           <canvas aria-hidden />
+          <canvas
+            className="binary"
+            aria-hidden
+            style={{ pointerEvents: "none" }}
+          />
           <div className="light" />
           <header>
             <a className="brand" href="#top">

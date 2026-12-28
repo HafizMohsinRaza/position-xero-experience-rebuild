@@ -34,7 +34,7 @@ export function Construction() {
 export function Hero() {
   return (
     <>
-      <div data-pane="-1,.36" className="hero">
+      <div data-pane="-1,.235" className="hero">
         <div className="introText">
           <small>Specialists in</small>
           <h1>
@@ -61,7 +61,7 @@ export function Hero() {
         </div>
         <span className="scroll">Scroll to explore</span>
       </div>
-      <section className="offer" data-pane=".14,1.37">
+      <section className="offer" data-pane=".235,1.37">
         <h2>
           Web design and SEO
           <br />

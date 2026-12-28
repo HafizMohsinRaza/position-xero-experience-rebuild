@@ -1,6 +1,6 @@
 // Screen-space optical field shared by the curved wall and the faceted front mesh.
 export const heroShader = `
-uniform float age, pull, span;
+uniform float age, pull, span, motion;
 uniform vec2 pointer;
 uniform sampler2D typeWall;
 float ease(float a,float b,float x){return smoothstep(a,b,x);}
@@ -42,6 +42,12 @@ vec3 hero(vec2 p,float grain){
    v+=ripple*rim*vec2(cos(theta*3.),sin(theta*4.))*.09;
    v+=ripple*exp(-radius*5.)*.37*vec2(sin(2.*theta+radius*14.),cos(3.*theta-radius*12.));
  }
+ // A reversible lens travels from the centre to the viewport corners.
+ float sweep=ease(.025,.61,phase);
+ float travel=radius-.52*length(vec2(aspect,1.))*sweep;
+ float crest=motion*exp(-abs(travel)*16.)*sin(sweep*3.14159);
+ vec2 radial=p/max(radius,.001);
+ v+=crest*(radial*.062+vec2(-radial.y,radial.x)*.039);
  vec2 pointerShift=pointer*vec2(.051,-.038);
  vec2 q=v-pointerShift;
  float bend=1.+(.51+1.57*mobile)*q.x*q.x;
@@ -109,7 +115,7 @@ vec3 hero(vec2 p,float grain){
  float glow=exp(-max(d,0.)*21.);
  float intensity=(1.-smoothstep(-aa,aa,d))*1.5+glow*.117;
  if(glass>.5)intensity+=glow*.21;
- bg+=vec3(intensity)*(1.-ease(.21,.48,phase));
+ bg+=vec3(intensity)*(1.-ease(.145,.28,phase));
  if(ripple>0.){
    float opening=ease(1.55,4.05,age);
    float reveal=1.-smoothstep(.0,.11,radius-(opening*1.18-.09));
@@ -118,6 +124,7 @@ vec3 hero(vec2 p,float grain){
    float caustic=sin(radius*137.+sin(atan(p.y,p.x)*4.+time)*1.1);
    bg+=vec3(ring*ripple*(.27+.23*caustic)*reveal);
  }
+ bg+=vec3(.09,.73,.94)*crest*(.18+.48*exp(-abs(travel)*140.));
  return bg;
 }
 `;

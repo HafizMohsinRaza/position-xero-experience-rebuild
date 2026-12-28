@@ -1,8 +1,10 @@
 import { starts } from "./data";
+import { binaryTrail } from "./binary";
 import type { createScene } from "./scene";
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 export function animate(root: HTMLElement) {
   const canvas = root.querySelector("canvas")!;
+  const trail = binaryTrail(root.querySelector<HTMLCanvasElement>(".binary")!);
   const panes = Array.from(root.querySelectorAll<HTMLElement>("[data-pane]"));
   const cards = Array.from(root.querySelectorAll<HTMLElement>(".preview"));
   const steps = Array.from(
@@ -13,6 +15,7 @@ export function animate(root: HTMLElement) {
   const stage = canvas.parentElement!;
   const start = performance.now();
   let skipped = reduced.matches || scrollY > 0;
+  let ageOffset = skipped ? 7 : 0;
   let lastDraw = 0;
   const skip = () => {
     skipped = true;
@@ -37,12 +40,17 @@ export function animate(root: HTMLElement) {
     if (document.hidden) return;
     const dest = progress(),
       snap = reduced.matches || Math.abs(dest - t) > 3;
-    if (dest > 0.02 && !skipped) skip();
+    if (dest > 0.02 && !skipped) {
+      ageOffset = Math.max(0, 7 - (now - start) / 1000);
+      skip();
+    }
     const dt = previousTime ? Math.min(100, now - previousTime) : 16;
     const old = t;
     t +=
       (dest - t) *
-      (snap || Math.abs(dest - t) < 0.001 ? 1 : 1 - Math.exp(-dt / 106));
+      (snap || Math.abs(dest - t) < 0.001
+        ? 1
+        : 1 - Math.exp(-dt / (dest < 1.5 ? 165 : 106)));
     x += (mx - x) * 0.12;
     y += (my - y) * 0.12;
     // Keep the final project visible until the diagonal wipe reaches it.
@@ -64,9 +72,11 @@ export function animate(root: HTMLElement) {
       );
       for (const p of panes) {
         const [a, b] = p.dataset.pane!.split(",").map(Number);
-        const duration = p.matches(".hero,.offer,.work,.service,.method,.tool")
-          ? 0.2
-          : 0.45;
+        const duration = p.matches(".hero,.offer")
+          ? 0.105
+          : p.matches(".work,.service,.method,.tool")
+            ? 0.2
+            : 0.45;
         const f = Math.min(
           clamp((t - a) / duration),
           clamp((b - t) / duration),
@@ -102,7 +112,7 @@ export function animate(root: HTMLElement) {
     const idle = !!scene && t < 3.35 && !reduced.matches;
     if (scene && t < 27.83 && white < 1) {
       const seconds = (now - start) / 1000;
-      const age = skipped ? Math.max(7, seconds) : seconds;
+      const age = seconds + ageOffset;
       const animating = idle && age < 6.5;
       if (
         !idle ||
@@ -110,17 +120,26 @@ export function animate(root: HTMLElement) {
         animating ||
         now - lastDraw >= 1000 / 24
       ) {
-        scene.draw(t, x, y, slowFrames >= 2, reduced.matches ? 8 : age);
+        scene.draw(
+          t,
+          x,
+          y,
+          slowFrames >= 2,
+          reduced.matches ? 8 : age,
+          reduced.matches,
+        );
         lastDraw = now;
       }
     }
-    if (residual > 0.001 || idle) schedule();
+    const tracing = trail.draw(now, !reduced.matches && t < 1.37);
+    if (residual > 0.001 || idle || tracing) schedule();
   }
   function schedule() {
     if (!frame && !disposed) frame = requestAnimationFrame(update);
   }
   function pointer(e: PointerEvent) {
     if (!reduced.matches && e.pointerType === "mouse") {
+      if (t < 1.37) trail.move(e.clientX, e.clientY);
       mx = e.clientX / innerWidth - 0.5;
       my = e.clientY / innerHeight - 0.5;
       schedule();

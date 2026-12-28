@@ -12,9 +12,7 @@ try {
   p.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text().slice(0, 400));
   });
-  await p.goto(
-    (process.env.BASE_URL || "http://127.0.0.1:3000") + "/experience",
-  );
+  await p.goto(process.env.BASE_URL || "http://127.0.0.1:3000");
   await p.waitForSelector(".ready");
   await p.waitForTimeout(6800);
   const ink = () =>

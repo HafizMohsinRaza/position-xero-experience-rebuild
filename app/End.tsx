@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { base, wa } from "./data";
+const blogImages = ["enquiries", "pricing", "analytics"];
 type Group = [string, string, string, string[][]];
 const groups: Group[] = [
   [
@@ -215,10 +217,13 @@ export default function End() {
             ))}
           </div>
           <div className="founders">
-            <div className="monogram">
-              RB
-              <br />
-              KH
+            <div className="studio">
+              <Image
+                src="/images/studio.webp"
+                alt="Illustration of two designers at a studio workstation"
+                fill
+                unoptimized
+              />
             </div>
             <div>
               <p>
@@ -265,11 +270,33 @@ export default function End() {
                 return (
                   <Tag key={heading} href={url ? base + "/" + url : undefined}>
                     {(i === 0 || i === 3) && <small>0{j + 1}</small>}
-                    {i === 6 && <div className="cover">{note}</div>}
+                    {i === 6 && (
+                      <>
+                        <div className="cover">
+                          <Image
+                            src={"/images/" + blogImages[j] + ".webp"}
+                            alt=""
+                            fill
+                            unoptimized
+                          />
+                        </div>
+                        <small>{note}</small>
+                      </>
+                    )}
                     <h3>{heading}</h3>
                     {text && <p>{text}</p>}
                     {i === 3 && <small>{note}</small>}
-                    {url && <em>↗</em>}
+                    {url && (
+                      <em>
+                        {i === 6
+                          ? [
+                              "Read the guide \u2192",
+                              "Read the breakdown \u2192",
+                              "Read the analysis \u2192",
+                            ][j]
+                          : "\u2197"}
+                      </em>
+                    )}
                   </Tag>
                 );
               })}

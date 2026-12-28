@@ -10,7 +10,7 @@ try {
   });
   await page.clock.install({ time: new Date(2026, 1, 1) });
   await page.clock.pauseAt(new Date(2026, 1, 1, 0, 0, 2));
-  await page.goto("http://127.0.0.1:3000/experience");
+  await page.goto("http://127.0.0.1:3000/");
   await page.waitForFunction(() => !!document.querySelector(".ready"), null, {
     polling: 100,
     timeout: 30000,

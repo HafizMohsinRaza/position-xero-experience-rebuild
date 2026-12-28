@@ -369,39 +369,30 @@ header .pill {
 }
 .art {
   position: absolute;
-  width: 56%;
-  height: 100%;
-  right: 0;
-  top: 0;
-  background: repeating-radial-gradient(
-    ellipse at 40% 50%,
-    transparent 0 5%,
-    var(--tint) 5.4%,
-    transparent 6%
-  );
-  transform: skewY(22deg);
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #02050de8, transparent 95%),
+    var(--photo) center/cover;
 }
-.art1 .art {
-  background: repeating-linear-gradient(
-    90deg,
-    #251810 0 4%,
-    #ffc67a 5% 14%,
-    #964720 16%
-  );
-  clip-path: polygon(0 38%, 45% 10%, 95% 24%, 100% 78%, 45% 94%, 0 75%);
+.art1 {
+  --photo: url(/images/cabin.webp);
 }
 .art1 h2 {
   font-family: Georgia;
   font-weight: 400;
 }
+.art2 {
+  --photo: url(/images/racing.webp);
+}
 .art2 .art {
-  background: repeating-conic-gradient(
-    from 20deg,
-    #fb3897,
-    black 5deg,
-    #622065 10deg
-  );
-  border-radius: 50%;
+  background-position: center top;
+}
+.art3 {
+  --photo: url(/images/prosthetics.webp);
+}
+.art4 {
+  --photo: url(/images/socks.webp);
 }
 .art2 h2,
 .art4 h2 {
@@ -409,29 +400,17 @@ header .pill {
   font-weight: 900;
   color: #85ebff;
 }
-.art4 {
-  background: #103ac4;
+.art5 {
+  --photo: url(/images/welding.webp);
 }
-.art4 .art {
-  background: repeating-linear-gradient(
-    90deg,
-    #fff 0 13%,
-    transparent 13% 16%,
-    orange 16% 28%,
-    transparent 28% 33%
-  );
-  transform: rotate(-10deg);
-  height: 77%;
-  width: 42%;
-  right: 12%;
+.art6 .art {
+  background: radial-gradient(#426ebc 1px, transparent 1px) 0 0/7px 7px;
+  mask-image: radial-gradient(ellipse at right, black, transparent 65%);
 }
-.art5 .art {
-  background: repeating-linear-gradient(
-    130deg,
-    transparent 10%,
-    #899bad 14%,
-    #131923 23%
-  );
+.fabrication.screen {
+  background:
+    linear-gradient(90deg, #02040aff 20%, #02040a44),
+    url(/images/welding.webp) right center/cover;
 }
 .editorial {
   z-index: 2;
@@ -1021,7 +1000,7 @@ header .pill {
   .founders {
     margin-top: 140px;
   }
-  .monogram {
+  .studio {
     min-height: 145vw;
   }
   .founders p,

@@ -24,7 +24,7 @@ try {
     p.on("response", (r) => {
       if (r.status() >= 400) errors.push([r.url(), r.status()]);
     });
-    await p.goto(origin + "/experience", {
+    await p.goto(origin, {
       waitUntil: "domcontentloaded",
       timeout: 90000,
     });

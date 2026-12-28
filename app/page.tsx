@@ -173,7 +173,7 @@ export default function Home() {
               key={tag}
               data-pane={i ? "22.98,25.96" : "19.72,23.17"}
             >
-              <div className="screen">
+              <div className={i ? "screen" : "screen fabrication"}>
                 <small>{i ? "AI ANSWER" : "Austek."}</small>
                 <h2>{i ? "Your business" : "Welds that hold."}</h2>
                 <hr />

@@ -7,9 +7,9 @@ const b = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 try {
   const p = await b.newPage({ viewport: { width: 1100, height: 740 } });
   await p.goto(
-    (mode === "ref"
-      ? "https://www.positionxero.com"
-      : process.env.BASE_URL || "http://127.0.0.1:3000") + "/experience",
+    mode === "ref"
+      ? "https://www.positionxero.com/experience"
+      : process.env.BASE_URL || "http://127.0.0.1:3000",
     { waitUntil: "domcontentloaded" },
   );
   await p.waitForTimeout(5500);

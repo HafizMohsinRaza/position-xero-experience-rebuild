@@ -20,9 +20,9 @@ try {
       ...(process.env.VIDEO ? { recordVideo: { dir: "qa/recordings" } } : {}),
     });
     await p.goto(
-      (mode === "reference"
-        ? "https://www.positionxero.com"
-        : process.env.BASE_URL || "http://localhost:3000") + "/experience",
+      mode === "reference"
+        ? "https://www.positionxero.com/experience"
+        : process.env.BASE_URL || "http://localhost:3000",
       { waitUntil: "domcontentloaded", timeout: 180000 },
     );
     const shot = (n) =>

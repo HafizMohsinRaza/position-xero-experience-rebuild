@@ -1,5 +1,7 @@
 Hi Position Xero team,
 
-You can review my [interactive assessment on Vercel](https://position-xero-experience-rebuild.vercel.app/experience). It includes an independently modeled Three.js scene, scroll-driven sections, responsive navigation and a working revenue calculator. I used Codex for implementation and browser testing. The project artwork is independently created, and the glass and transition timing differ from the reference. I verified public access and search exclusion on both routes.
+The [assessment homepage](https://position-xero-experience-rebuild.vercel.app/) is ready for review. It includes a Three.js scene, scroll-driven transitions, responsive navigation and a working revenue calculator.
+
+I used Codex for implementation and testing, and OpenAI image generation for the illustrative artwork. The source includes setup instructions, asset credits and visual comparison notes. The imagery, glass effects and animation timing differ from the reference.
 
 Thank you for reviewing the work.

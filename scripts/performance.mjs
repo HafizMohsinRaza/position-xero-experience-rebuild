@@ -5,10 +5,9 @@ try {
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
   const results = [];
   for (let run = 0; run < 3; run++) {
-    await p.goto(
-      (process.env.BASE_URL || "http://127.0.0.1:3000") + "/experience",
-      { timeout: 90000 },
-    );
+    await p.goto(process.env.BASE_URL || "http://127.0.0.1:3000", {
+      timeout: 90000,
+    });
     await p.waitForSelector(".ready");
     await p.waitForTimeout(3000);
     results.push(

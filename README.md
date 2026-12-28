@@ -1,12 +1,12 @@
 # Position Xero experience rebuild
 
-[Live demonstration](https://position-xero-experience-rebuild.vercel.app/experience) · [Root route](https://position-xero-experience-rebuild.vercel.app/)
+[Live demonstration](https://position-xero-experience-rebuild.vercel.app/)
 
-An independent technical assessment built with Next.js App Router, React, strict TypeScript, Three.js, GLSL and CSS. Both / and /experience render the experience. Codex assisted with the implementation, browser inspection, comparison and documentation.
+An independent technical assessment built with Next.js App Router, React, strict TypeScript, Three.js, GLSL and CSS. Codex assisted with the implementation, browser inspection, comparison and documentation.
 
 ## Local setup
 
-Use Node 24 and npm. Run `npm ci`, then `npx playwright install chromium` and `npm run dev -- --hostname 127.0.0.1`. Visit http://127.0.0.1:3000/experience. Run `npm run build` and `npm start` for production mode on a free port.
+Use Node 24 and npm. Run `npm ci`, then `npx playwright install chromium` and `npm run dev -- --hostname 127.0.0.1`. Visit http://127.0.0.1:3000/. Run `npm run build` and `npm start` for production mode on a free port.
 
 ## Architecture
 
@@ -16,6 +16,8 @@ Use Node 24 and npm. Run `npm ci`, then `npx playwright install chromium` and `n
 - app/Calculator.tsx uses native keyboard and touch inputs. Hidden panels become inert. Reduced motion skips interpolation and the loading animation. CSS supplies a fallback wordmark.
 
 ## Verification
+
+Run `node scripts/images.mjs` with the local server running to verify all nine WebP images at desktop and mobile sizes. The script also checks search exclusion and confirms that the former duplicate page returns 404.
 
 Run `npm run lint`, `npm run typecheck`, `npm run test:e2e` and `npm run test:calculator`. Browser tests need the server running. The calculator command runs the integration suite including range endpoints and steps. Installed Playwright browsers are detected at runtime.
 

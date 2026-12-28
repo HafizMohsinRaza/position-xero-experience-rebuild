@@ -65,14 +65,13 @@
 .cards em {
   color: var(--blue);
 }
-.monogram {
-  background: radial-gradient(ellipse at top, #57616a, #121821 75%);
-  font: 900 112px/0.86 var(--display);
-  display: grid;
-  place-content: center;
-  color: #e5edf6;
-  letter-spacing: -0.08em;
+.studio {
+  position: relative;
   min-height: 430px;
+}
+.studio img,
+.cover img {
+  object-fit: cover;
 }
 .cards:not(.group4) {
   grid-template-columns: repeat(3, 1fr);
@@ -105,24 +104,15 @@
   justify-content: center;
 }
 .cover {
-  height: 180px;
+  position: relative;
+  aspect-ratio: 1.91;
   margin: -27px -26px 12px;
-  background:
-    repeating-linear-gradient(135deg, #0002 0 2%, transparent 2% 5%),
-    linear-gradient(40deg, #122633, #278299);
-  display: grid;
-  place-items: center;
-  font: 700 28px var(--display);
-  text-transform: uppercase;
 }
 .group6 > a {
-  min-height: 476px;
+  min-height: 458px;
 }
-.group6 > a:nth-child(2) .cover {
-  filter: hue-rotate(180deg);
-}
-.group6 > a:nth-child(3) .cover {
-  filter: hue-rotate(70deg);
+.group6 small {
+  color: var(--muted);
 }
 .actions {
   margin-top: 36px;
@@ -243,7 +233,7 @@ footer small,
   .founders {
     margin-top: 60px;
   }
-  .monogram {
+  .studio {
     min-height: 115vw;
   }
   .cards > * {
@@ -331,7 +321,7 @@ footer small,
   .details .founders {
     margin-top: 55px;
   }
-  .details .monogram {
+  .details .studio {
     min-height: 64vw;
   }
   .details section:first-child {

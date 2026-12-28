@@ -18,10 +18,9 @@ try {
     p.on("console", (m) => {
       if (m.type() === "error") console.log(m.text().slice(0, 500));
     });
-    await p.goto(
-      (process.env.BASE_URL || "http://127.0.0.1:3000") + "/experience",
-      { timeout: 120000 },
-    );
+    await p.goto(process.env.BASE_URL || "http://127.0.0.1:3000", {
+      timeout: 120000,
+    });
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(3200);
     console.log(

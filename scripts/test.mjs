@@ -39,7 +39,7 @@ for (const engine of [chromium, firefox, webkit]) {
             return k === "webgl2" ? null : get.call(this, k, ...args);
           };
         });
-      const response = await page.goto(url + (phone ? "/experience" : "/"), {
+      const response = await page.goto(url + "/", {
         waitUntil: "load",
       });
       assert.equal(response.status(), 200);

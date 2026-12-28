@@ -19,21 +19,23 @@ try {
       if (e.type() === "error") console.log(e.text().slice(0, 300));
     });
     await p.goto(
-      (mode === "ref"
-        ? "https://www.positionxero.com"
-        : process.env.BASE_URL || "http://127.0.0.1:3000") + "/experience",
+      mode === "ref"
+        ? "https://www.positionxero.com/experience"
+        : process.env.BASE_URL || "http://127.0.0.1:3000",
       { waitUntil: "domcontentloaded", timeout: 90000 },
     );
     const start = Date.now();
     const shot = async (n) => {
       let t = Date.now() - start;
-      const capture = () => p.screenshot({
-        path: dir + "/" + size + "-" + n + ".png",
-        caret: "initial",
-        timeout: 90000,
-      });
+      const capture = () =>
+        p.screenshot({
+          path: dir + "/" + size + "-" + n + ".png",
+          caret: "initial",
+          timeout: 90000,
+        });
       await capture().catch(async (error) => {
-        if (!error.message.includes("Unable to capture screenshot")) throw error;
+        if (!error.message.includes("Unable to capture screenshot"))
+          throw error;
         await p.waitForTimeout(500);
         await capture();
       });

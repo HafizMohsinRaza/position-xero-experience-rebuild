@@ -28,7 +28,11 @@ export function animate(root: HTMLElement) {
     t += (dest - t) * (snap ? 1 : 0.18);
     x += (mx - x) * 0.12;
     y += (my - y) * 0.12;
-    const white = clamp((t - 10) * 1.5) - clamp((t - 19.55) * 1.5);
+    // Keep the final project visible until the diagonal wipe reaches it.
+    const portrait = innerWidth < innerHeight;
+    const white =
+      clamp((t - (portrait ? 10.68 : 10.54)) / 0.47) -
+      clamp((t - 19.45) / 0.35);
     light.style.clipPath =
       "polygon(0 " +
       (100 - 120 * white) +
@@ -51,7 +55,10 @@ export function animate(root: HTMLElement) {
         : "0 " + (t < a + duration ? 1 : -1) * (1 - f) * 65 + "px";
     }
     cards.forEach((card, i) => {
-      const offset = i - (t - 4.05) / 0.9;
+      const offset =
+        i -
+        Math.min(6.08, (t - 4.05) / 0.9) -
+        (portrait ? clamp((t - 9.94) / 0.92) * 0.76 : 0);
       card.style.transform =
         "translateX(" +
         offset * 112 +

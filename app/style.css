@@ -100,6 +100,7 @@ canvas,
   display: none;
 }
 .light {
+  z-index: 1;
   background: radial-gradient(ellipse, #fff 56%, #e6fcff 82%, #c6d5dd);
   clip-path: inset(100% 0 0);
 }
@@ -471,6 +472,7 @@ header .pill {
   );
 }
 .editorial {
+  z-index: 2;
   top: 15%;
   left: 5%;
   right: 5%;
@@ -503,6 +505,7 @@ header .pill {
   margin-bottom: 16px;
 }
 .tool {
+  z-index: 2;
   top: 55.5%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -590,6 +593,7 @@ header .pill {
   font: 13px var(--mono);
 }
 .flare {
+  z-index: 2;
   background: linear-gradient(
     155deg,
     transparent 15%,

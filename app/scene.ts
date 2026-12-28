@@ -43,13 +43,18 @@ val+=mark*1.35;
 vec3 c=vec3(val)+vec3(.005,.01,.016)*max(0.,-p.y*3.);
 c+=vec3(.0,.21,.25)*smoothstep(.1,1.6,phase)*(1.-smoothstep(2.,4.,phase))*exp(-6.*length(p));
 if(aspect<1.5)c=mix(c*.42+vec3(0.,.66,.74)*exp(-6.*length(p+vec2(.1,0.)))*(.35+glass),vec3(1.),clamp(mark,0.,1.));
-float gallery=smoothstep(2.7,3.5,phase)*(1.-smoothstep(9.8,10.5,phase));
+float gallery=smoothstep(2.7,3.5,phase)*(1.-smoothstep(10.8,11.3,phase));
 if(gallery>0.){
   vec3 tint=.5+.5*cos(vec3(0.,2.,4.)+phase*2.3);
   float sparkle=rand(floor((q+sin(q.yx*38.)*.014)*21.));
   float band=pow(abs(sin(q.y*21.+phase+sin(q.x*30.)*.18)),6.);
   vec3 reflection=mix(tint,vec3(.9),step(.54,sparkle))*sparkle*band;
   c=mix(c,c*.34+glass*(reflection*.72+noise*.07+.036)+tint*.052*exp(-length(p)*3.),gallery);
+  if(aspect<.85){
+    float finalPanel=smoothstep(9.,10.55,phase);
+    vec3 blue=vec3(.035,.35,.57)*(.62+glass*.91)*exp(-2.6*length(p));
+    c=mix(c,c*.53+blue+noise*.05,finalPanel);
+  }
 }
 gl_FragColor=vec4(c,1.);
 }`;
@@ -130,8 +135,12 @@ export function createScene(canvas: HTMLCanvasElement) {
         1.207 + 0.054 * s + Math.min(t, 4) * 0.04,
       );
       camera.lookAt(0, 0, 0);
-      crystal.visible = t < 10;
-      crystal.scale.setScalar(s);
+      crystal.visible = t < 11.2;
+      crystal.position.x =
+        a < 0.85 ? 0.09 * T.MathUtils.smoothstep(t, 10, 10.8) : 0;
+      crystal.scale.setScalar(
+        s * (a < 0.85 ? 1 + 0.56 * T.MathUtils.smoothstep(t, 9, 10.6) : 1),
+      );
       crystal.position.y = a < 0.85 ? -0.012 : -0.024;
       crystal.rotation.set(
         y * 0.13,

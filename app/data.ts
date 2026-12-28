@@ -77,7 +77,7 @@ export const chapters = [
   "Method",
   "Services",
 ];
-export const starts = [1.125, 3.35, 10.025, 12.425, 15.45, 19, 27.825];
+export const starts = [1.125, 3.35, 10.85, 12.425, 15.45, 19.6, 27.825];
 export const method = [
   [
     "Audit",

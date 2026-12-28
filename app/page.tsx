@@ -120,7 +120,7 @@ export default function Home() {
             about your competitor.
             <small>Position Xero · Web development & SEO</small>
           </div>
-          <div className="gallery" data-pane="3.1,10.55">
+          <div className="gallery" data-pane="3.1,11.25">
             {projects.map(([title, , copy, color], i) => (
               <a
                 className={"preview art" + i}
@@ -151,7 +151,7 @@ export default function Home() {
               <small>{tag}</small>
             </div>
           ))}
-          <div className="zero editorial" data-pane="10.14,12.68">
+          <div className="zero editorial" data-pane="10.93,12.68">
             <h2>Position zero</h2>
             {[
               "Every enquiry is tracked.",
@@ -185,7 +185,7 @@ export default function Home() {
             </div>
             <p>Written down before you sign. No twelve-month lock-in.</p>
           </div>
-          <div className="flare" data-pane="18.1,20.12" />
+          <div className="flare" data-pane="18.1,19.9" />
           {[
             [
               "Web development",
@@ -203,7 +203,7 @@ export default function Home() {
             <div
               className="service"
               key={tag}
-              data-pane={i ? "22.98,25.96" : "19.98,23.17"}
+              data-pane={i ? "22.98,25.96" : "19.72,23.17"}
             >
               <div className="screen">
                 <small>{i ? "AI ANSWER" : "Austek."}</small>

@@ -90,8 +90,7 @@ canvas,
   height: 100%;
 }
 .binary {
-  position: fixed;
-  z-index: 20;
+  z-index: 7;
   pointer-events: none;
 }
 .backup {

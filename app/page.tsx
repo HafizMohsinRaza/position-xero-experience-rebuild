@@ -216,8 +216,8 @@ export default function Home() {
             ))}
           </div>
           <Construction />
+          <canvas className="binary" aria-hidden />
         </div>
-        <canvas className="binary" aria-hidden />
       </section>
       <End />
     </main>

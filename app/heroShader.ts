@@ -26,7 +26,7 @@ float lattice(vec2 point,float width){
 }
 vec3 hero(vec2 p,float grain){
  float mobile=1.-step(.86,aspect);
- float turn=ease(.12,.53,phase);
+ float turn=ease(.25,.65,phase);
  float ripple=1.-ease(2.33,4.18,age);
  float radius=length(p);
  float time=age*.65;
@@ -106,9 +106,11 @@ vec3 hero(vec2 p,float grain){
  vec2 z=(v-pointerShift-vec2(0.,h*.225+.012*mobile))/h;
  z.y*=1.-.042*pull*z.x*z.x;
  if(glass>.5){
-   float wave=sin(128.*v.y+sin(28.*v.x)+time)*.024+sin(285.*v.y-time)*.014;
+   vec2 facet=floor((v+grain*.002+pointer*.012)*vec2(82.,111.));
+   vec2 scatter=vec2(rand(facet),rand(facet+7.))-.5;
+   float wave=sin(128.*v.y+sin(28.*v.x)+time)*.009+sin(285.*v.y-time)*.007;
    z*=.935;
-   z+=vec2(wave,.023*cos(95.*v.x+time+sin(v.y*52.)))+grain*vec2(.024,.019)*(1.-ripple)+n.xy*.45;
+   z+=vec2(wave,.008*cos(95.*v.x+time+sin(v.y*52.)))+scatter*vec2(.043,.028)+grain*vec2(.018,.012)*(1.-ripple)+n.xy*.45;
  }
  float d=word(z);
  float aa=.65/(resolution.y*h);
@@ -124,7 +126,7 @@ vec3 hero(vec2 p,float grain){
    float caustic=sin(radius*137.+sin(atan(p.y,p.x)*4.+time)*1.1);
    bg+=vec3(ring*ripple*(.27+.23*caustic)*reveal);
  }
- bg+=vec3(.09,.73,.94)*crest*(.18+.48*exp(-abs(travel)*140.));
+ bg+=vec3(.09,.73,.94)*crest*(.09+.13*exp(-abs(travel)*140.));
  return bg;
 }
 `;

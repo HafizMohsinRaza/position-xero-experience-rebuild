@@ -50,7 +50,7 @@ try {
     await p.screenshot({ path: "qa/motion/" + y + ".png" });
   }
   assert(await p.locator(".hero").isVisible());
-  for (const percent of [6, 15, 37, 48, 62, 86, 99]) {
+  for (const percent of [6, 15, 37, 48, 62]) {
     await p.evaluate((value) => {
       scrollTo(
         0,
@@ -73,6 +73,16 @@ try {
     console.log("Trail active at", percent);
   }
   await p.waitForTimeout(1400);
+  const areas = await p.locator(".details section, .last, footer").all();
+  assert.equal(areas.length, 10);
+  for (const area of areas) {
+    await area.evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await p.mouse.move(240, 280);
+    await p.mouse.move(540, 310);
+    await p.waitForTimeout(150);
+    assert(!(await ink()), "Unexpected digits over closing content");
+  }
+  await p.evaluate(() => scrollTo(0, 0));
   await p.emulateMedia({ reducedMotion: "reduce" });
   await p.mouse.move(100, 180);
   await p.waitForTimeout(250);

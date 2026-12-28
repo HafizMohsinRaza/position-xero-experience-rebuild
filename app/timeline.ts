@@ -51,8 +51,9 @@ export function animate(root: HTMLElement) {
       (snap || Math.abs(dest - t) < 0.001
         ? 1
         : 1 - Math.exp(-dt / (dest < 1.5 ? 165 : 106)));
-    x += (mx - x) * 0.12;
-    y += (my - y) * 0.12;
+    const follow = 1 - Math.exp(-dt / 120);
+    x += (mx - x) * follow;
+    y += (my - y) * follow;
     // Keep the final project visible until the diagonal wipe reaches it.
     const portrait = innerWidth < innerHeight;
     const white =
@@ -139,7 +140,8 @@ export function animate(root: HTMLElement) {
   }
   function pointer(e: PointerEvent) {
     if (!reduced.matches && e.pointerType === "mouse") {
-      trail.move(e.clientX, e.clientY);
+      const bounds = stage.getBoundingClientRect();
+      trail.move(e.clientX - bounds.left, e.clientY - bounds.top);
       mx = e.clientX / innerWidth - 0.5;
       my = e.clientY / innerHeight - 0.5;
       schedule();
@@ -172,7 +174,7 @@ export function animate(root: HTMLElement) {
     .catch(() => root.classList.add("fallback"));
   window.addEventListener("scroll", schedule);
   window.addEventListener("resize", resize);
-  window.addEventListener("pointermove", pointer);
+  stage.addEventListener("pointermove", pointer);
   document.addEventListener("visibilitychange", schedule);
   reduced.addEventListener("change", schedule);
   canvas.addEventListener("webglcontextrestored", resize);
@@ -182,7 +184,7 @@ export function animate(root: HTMLElement) {
     scene?.dispose();
     window.removeEventListener("scroll", schedule);
     window.removeEventListener("resize", resize);
-    window.removeEventListener("pointermove", pointer);
+    stage.removeEventListener("pointermove", pointer);
     document.removeEventListener("visibilitychange", schedule);
     reduced.removeEventListener("change", schedule);
     canvas.removeEventListener("webglcontextrestored", resize);

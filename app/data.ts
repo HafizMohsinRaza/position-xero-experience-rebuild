@@ -4,10 +4,10 @@ export const links = ["Packages", "Blog", "Work", "About", "Cognexa"];
 export const projects = [
   [
     "Cognexa",
-    "Our own AI company: the automation and custom AI builds behind the AI-search work that ships with every site.",
-    "AI business automation for South African companies",
+    "Our sister company builds software that helps teams track enquiries and automate routine tasks.",
+    "Business automation for South African companies",
     "#334bff",
-    "AI systems",
+    "Software",
   ],
   [
     "Tiny Homes SA",
@@ -47,7 +47,7 @@ export const projects = [
   [
     "Peak Leads",
     "Lead generation for South African trades with a page for every service and a campaign behind it.",
-    "SEO and AI SEO that get you found, then quoted.",
+    "Search campaigns that bring in enquiries.",
     "#264587",
     "Lead generation",
   ],
@@ -89,6 +89,6 @@ export const method = [
   ],
   [
     "Grow",
-    "Search and AI visibility build behind the site and keep adding up. Ads can bring leads in sooner while you wait.",
+    "Your search visibility grows over time. Ads can bring leads in sooner while you wait.",
   ],
 ];

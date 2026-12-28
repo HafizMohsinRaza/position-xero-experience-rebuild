@@ -162,10 +162,10 @@ export default function Home() {
               "The page every lead lands on, and you own it.",
             ],
             [
-              "AI + traditional SEO",
-              "Search & AI visibility",
-              "Search work for Google results, AI Overviews and the answers ChatGPT and Perplexity give, so the people searching for your service can find you.",
-              "Position zero on Google. Named source in AI answers.",
+              "Local & technical SEO",
+              "Search visibility",
+              "We match service pages to the searches your customers make and help them find your business on Google Maps.",
+              "Be visible when customers search nearby.",
             ],
           ].map(([tag, title, desc, note], i) => (
             <div
@@ -174,7 +174,7 @@ export default function Home() {
               data-pane={i ? "22.98,25.96" : "19.72,23.17"}
             >
               <div className={i ? "screen" : "screen fabrication"}>
-                <small>{i ? "AI ANSWER" : "Austek."}</small>
+                <small>{i ? "LOCAL RESULTS" : "Austek."}</small>
                 <h2>{i ? "Your business" : "Welds that hold."}</h2>
                 <hr />
                 <hr />
@@ -191,23 +191,23 @@ export default function Home() {
             </div>
           ))}
           <div className="cognexa" data-pane="25.5,29">
-            <small>Where our AI search work comes from</small>
+            <small>Our sister company</small>
             <h2>
               <a href="https://cognexa.co.za">
                 Cognexa <em>↗</em>
               </a>
             </h2>
             <p>
-              We build AI systems for a living. That’s our second company,
-              cognexa.co.za. It’s why optimising for AI answers is part of every
-              site we build.
+              Cognexa builds business software that connects your website to the
+              tools your team uses to manage enquiries and follow up with
+              customers.
             </p>
             <small>
               Automation
               <br />
-              AI search optimisation
+              Search optimisation
               <br />
-              Custom AI builds
+              Custom software
             </small>
           </div>
           <div className="steps" data-pane=".5,25.85">

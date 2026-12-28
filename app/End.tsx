@@ -13,8 +13,8 @@ const groups: Group[] = [
         "A site can look beautiful, cost a lot and still bring in no leads. We build pages engineered to turn visits into enquiries.",
       ],
       [
-        "“Invisible on Google and AI search”",
-        "If you’re missing from page one or the answers people get from ChatGPT and Perplexity, your competitors get the call. We help customers find your business.",
+        "“Invisible in local search”",
+        "If your competitors appear in local results and you do not, your competitors get the call. We help customers find your business.",
       ],
       [
         "“Running ads but not getting leads”",
@@ -33,13 +33,13 @@ const groups: Group[] = [
         "web-design-south-africa",
       ],
       [
-        "AI & traditional SEO",
-        "Search work for Google results and the answers ChatGPT, Perplexity and Gemini give, so the people searching for your services find you.",
+        "Technical SEO",
+        "We improve page structure, speed and internal links so search engines can find and index your service pages.",
         "seo",
       ],
       [
-        "LLM SEO",
-        "Optimise your brand to appear in AI-generated answers, so it’s the one the assistant recommends.",
+        "Local SEO",
+        "Show nearby customers what you do, where you work and how to book a visit.",
         "seo",
       ],
       [
@@ -121,7 +121,7 @@ const groups: Group[] = [
     [
       [
         "SEO, South Africa",
-        "Local SEO for South African service businesses, how to read an SEO quote, and how AI answers pick which businesses to recommend.",
+        "Local SEO for South African service businesses, how to read an SEO quote, and how customers compare local businesses.",
         "seo-south-africa",
       ],
       [
@@ -145,9 +145,9 @@ const groups: Group[] = [
         "web-design-johannesburg",
       ],
       [
-        "AI SEO, South Africa",
-        "Getting your facts into ChatGPT, Google AI Overviews and Perplexity answers, with search work built into your website.",
-        "ai-seo-south-africa",
+        "SEO packages",
+        "Compare monthly search packages for South African businesses and see what each includes.",
+        "seo",
       ],
     ],
   ],
@@ -169,10 +169,10 @@ const groups: Group[] = [
         "Guide",
       ],
       [
-        "What Is AI SEO? A Plain Guide",
-        "What Google, OpenAI and Perplexity say they need, how to measure visibility and what a South African business can do today.",
-        "blog/what-is-ai-seo",
-        "AI SEO",
+        "Local or National SEO?",
+        "Where do your customers live? Find out when to focus on local searches and when to reach a national audience.",
+        "blog/local-or-national-seo",
+        "Local SEO",
       ],
     ],
   ],
@@ -230,15 +230,14 @@ export default function End() {
                 Position Xero is founder-led. Ronnie James Botes and Keegan
                 Shane Haumann started it and still run it from Centurion,
                 Gauteng. We build websites for service businesses and help
-                customers find them through Google and AI search. We report on
+                customers find them through Google Search and Maps. We report on
                 the enquiries that come through your website, phone and
                 WhatsApp, so you can see what each lead costs.
               </p>
               <p>
-                Our AI edge comes from our second company,{" "}
-                <a href={base + "/cognexa"}>Cognexa</a>, where we build AI
-                solutions for businesses. That work informs how we structure
-                your site for search.
+                Our second company, <a href={base + "/cognexa"}>Cognexa</a>,
+                builds software for businesses. That work informs how we
+                structure your site for search.
               </p>
               <blockquote>
                 Don’t take our word for it. Audit us. Run positionxero.com

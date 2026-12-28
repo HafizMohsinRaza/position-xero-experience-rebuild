@@ -69,19 +69,17 @@ export function Hero() {
         </h2>
         <p>
           For South African service businesses: websites that turn visitors into
-          enquiries, and SEO that gets you found on Google and in AI answers.
-          Ads for leads sooner.
+          enquiries, and SEO that gets you found on Google Search and Maps. Ads
+          for leads sooner.
         </p>
         <div className="disciplines">
-          {["Web development", "Search & AI visibility", "Lead systems"].map(
-            (s) => (
-              <small key={s}>{s}</small>
-            ),
-          )}
+          {["Web development", "Search visibility", "Lead systems"].map((s) => (
+            <small key={s}>{s}</small>
+          ))}
         </div>
         <p>
-          Position zero is the answer above the answers: the snippet Google
-          reads out, the source ChatGPT names.
+          Position zero is the featured answer Google displays above the regular
+          search results.
         </p>
         <a href={base + "/packages"} className="pill">
           Your website built free: see the packages
@@ -90,8 +88,8 @@ export function Hero() {
       <div className="demand" data-pane="1.32,3.45">
         Right now, someone within 16 km of you is searching for exactly what you
         do.<p>They’ll call whoever looks like the answer.</p>Today that’s an ad,
-        a map pin, and increasingly a sentence an AI wrote about your
-        competitor.<small>Position zero is where that decision gets made</small>
+        a map pin or a customer review of your competitor.
+        <small>Position zero is where that decision gets made</small>
       </div>
     </>
   );

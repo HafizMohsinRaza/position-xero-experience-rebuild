@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Calculator from "./Calculator";
+import { Hero, Construction } from "./Hero";
 import End from "./End";
-import { base, wa, links, projects, news, chapters, method } from "./data";
+import { base, wa, links, projects, chapters, method } from "./data";
 import { animate } from "./timeline";
 
 export default function Home() {
@@ -86,40 +87,7 @@ export default function Home() {
               <a href="https://linkedin.com/company/position-xero">LinkedIn</a>
             </div>
           </div>
-          <div data-pane="-1,1.22" className="hero">
-            <div className="introText">
-              <small>Specialists in</small>
-              <h1>
-                Web design
-                <br />
-                <em>and SEO.</em>
-              </h1>
-              <p>
-                Websites that bring in enquiries, and search work that gets you
-                found.
-              </p>
-              <a className="pill" href={base + "/packages"}>
-                See the packages
-              </a>
-            </div>
-            <div className="news">
-              <b>NEWS</b>
-              {news.map(([day, title, path]) => (
-                <a key={day} href={base + "/blog/" + path}>
-                  <time>2026 12.{day}</time>
-                  {title}
-                </a>
-              ))}
-            </div>
-            <span className="scroll">Scroll to explore</span>
-          </div>
-          <div className="demand" data-pane=".82,3.45">
-            Right now, someone within 16 km of you is searching for exactly what
-            you do.<p>They’ll call whoever looks like the answer.</p>Today
-            that’s an ad, a map pin, and increasingly a sentence an AI wrote
-            about your competitor.
-            <small>Position Xero · Web development & SEO</small>
-          </div>
+          <Hero />
           <div className="gallery" data-pane="3.1,11.25">
             {projects.map(([title, , copy, color], i) => (
               <a
@@ -247,12 +215,7 @@ export default function Home() {
               <button key={c}>{c}</button>
             ))}
           </div>
-          <div className="loader" aria-hidden>
-            <svg viewBox="0 0 100 87">
-              <path d="M0 0H34L50 14 66 0H100V30L84 43.5 100 57V87H66L50 73 34 87H0V57L16 43.5 0 30Z" />
-            </svg>
-            <i />
-          </div>
+          <Construction />
         </div>
       </section>
       <End />

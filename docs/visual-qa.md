@@ -34,3 +34,11 @@ At 1280 × 800 the page height moved from 28754 to 29057 against 29059. The head
 At 20% desktop the second capture differed by 50.451%. The perspective panels, background motion and independent illustrations are major sources of error. At 35% mobile the reference still showed the calculator while the reconstruction showed Method. A later correction extended the calculator interval, delayed Method and separated overlapping project descriptions. Header, project, service and menu animation curves remain estimates. The less than 1% objective was not established.
 
 Local evidence lives in qa/reference, qa/local, qa/pairs, qa/overlays, qa/diff and qa/reports. Filenames give viewport and scroll percentage. Pairs have reference on the left. The before and local JSON files preserve the early passes. Later comparison runs replace matching pair and overlay files.
+
+## Hero follow-up
+
+Run node scripts/hero.mjs ref 1280x800 390x844 and repeat with live in place of ref and BASE_URL set to the demo origin. Run node scripts/hero-diff.mjs live for full-frame comparisons with antialiasing included. Files in qa/hero/live/pairs place the reference on the left. Here scroll60 means 60% of one viewport height. Set FAST=1 to omit the intro series. The separate intro-review.mjs script samples the local intro using a controlled browser clock.
+
+The first iteration still showed an overly bright wall, excessive vertical extent on the turning X and a low mobile wordmark. The second pass adjusts all three. Reflections and tilt are reconstructed from rendered observations. Two live animation loops are not phase locked, so differences include lighting changes between captures.
+
+The final shader pass introduces wider ripples and more varied spectral reflections. Use final instead of live in both commands for this capture set. In qa/hero/final/metrics.json the opening sample changed from 36.26% to 16.88% different on desktop and 42.72% to 36.19% on mobile. At one viewport down the differences were 15.05% and 15.08%. Mobile scroll25 still reached 56.36%. Remaining differences include the precise position of the highlights, the shape of refracted letters and the timing of the transition.

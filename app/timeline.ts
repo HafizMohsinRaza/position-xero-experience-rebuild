@@ -10,6 +10,15 @@ export function animate(root: HTMLElement) {
   );
   const light = root.querySelector<HTMLElement>(".light")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const stage = canvas.parentElement!;
+  const start = performance.now();
+  let skipped = reduced.matches || scrollY > 0;
+  let lastDraw = 0;
+  const skip = () => {
+    skipped = true;
+    stage.classList.add("skip");
+  };
+  if (skipped) skip();
   let previousTime = 0,
     slowFrames = 0;
   let scene: ReturnType<typeof createScene>,
@@ -25,9 +34,15 @@ export function animate(root: HTMLElement) {
   }
   function update(now: number) {
     frame = 0;
+    if (document.hidden) return;
     const dest = progress(),
       snap = reduced.matches || Math.abs(dest - t) > 3;
-    t += (dest - t) * (snap ? 1 : 0.18);
+    if (dest > 0.02 && !skipped) skip();
+    const dt = previousTime ? Math.min(100, now - previousTime) : 16;
+    const old = t;
+    t +=
+      (dest - t) *
+      (snap || Math.abs(dest - t) < 0.001 ? 1 : 1 - Math.exp(-dt / 106));
     x += (mx - x) * 0.12;
     y += (my - y) * 0.12;
     // Keep the final project visible until the diagonal wipe reaches it.
@@ -35,49 +50,71 @@ export function animate(root: HTMLElement) {
     const white =
       clamp((t - (portrait ? 10.68 : 10.54)) / 0.47) -
       clamp((t - 19.45) / 0.35);
-    light.style.clipPath =
-      "polygon(0 " +
-      (100 - 120 * white) +
-      "%,100% " +
-      (120 - 120 * white) +
-      "%,100% 100%,0 100%)";
-    root.classList.toggle("pale", white > 0.7);
-    steps.forEach((b, i) =>
-      b.classList.toggle("current", t >= starts[i] && t < starts[i + 1]),
-    );
-    for (const p of panes) {
-      const [a, b] = p.dataset.pane!.split(",").map(Number);
-      const duration = p.matches(".work,.service,.method,.tool") ? 0.2 : 0.45;
-      const f = Math.min(clamp((t - a) / duration), clamp((b - t) / duration));
-      p.style.opacity = String(f);
-      p.inert = f < 0.45;
-      p.style.visibility = f ? "visible" : "hidden";
-      p.style.translate = reduced.matches
-        ? "none"
-        : "0 " + (t < a + duration ? 1 : -1) * (1 - f) * 65 + "px";
+    if (t !== old || (previousTime === 0 && lastDraw === 0) || layoutDirty) {
+      layoutDirty = false;
+      light.style.clipPath =
+        "polygon(0 " +
+        (100 - 120 * white) +
+        "%,100% " +
+        (120 - 120 * white) +
+        "%,100% 100%,0 100%)";
+      root.classList.toggle("pale", white > 0.7);
+      steps.forEach((b, i) =>
+        b.classList.toggle("current", t >= starts[i] && t < starts[i + 1]),
+      );
+      for (const p of panes) {
+        const [a, b] = p.dataset.pane!.split(",").map(Number);
+        const duration = p.matches(".hero,.offer,.work,.service,.method,.tool")
+          ? 0.2
+          : 0.45;
+        const f = Math.min(
+          clamp((t - a) / duration),
+          clamp((b - t) / duration),
+        );
+        p.style.opacity = String(f);
+        p.inert = f < 0.45;
+        p.style.visibility = f ? "visible" : "hidden";
+        p.style.translate = reduced.matches
+          ? "none"
+          : "0 " + (t < a + duration ? 1 : -1) * (1 - f) * 65 + "px";
+      }
+      cards.forEach((card, i) => {
+        const offset =
+          i -
+          Math.min(6.08, (t - 4.05) / 0.9) -
+          (portrait ? clamp((t - 9.94) / 0.92) * 0.76 : 0);
+        card.style.transform =
+          "translateX(" +
+          offset * 112 +
+          "%) translateZ(" +
+          -Math.abs(offset) * 120 +
+          "px) rotateY(" +
+          Math.max(-55, Math.min(55, -offset * 29)) +
+          "deg)";
+        card.style.opacity = String(clamp(1.4 - Math.abs(offset) * 0.75));
+        card.inert = Math.abs(offset) > 0.55;
+      });
     }
-    cards.forEach((card, i) => {
-      const offset =
-        i -
-        Math.min(6.08, (t - 4.05) / 0.9) -
-        (portrait ? clamp((t - 9.94) / 0.92) * 0.76 : 0);
-      card.style.transform =
-        "translateX(" +
-        offset * 112 +
-        "%) translateZ(" +
-        -Math.abs(offset) * 120 +
-        "px) rotateY(" +
-        Math.max(-55, Math.min(55, -offset * 29)) +
-        "deg)";
-      card.style.opacity = String(clamp(1.4 - Math.abs(offset) * 0.75));
-      card.inert = Math.abs(offset) > 0.55;
-    });
     const residual = Math.abs(t - dest) + Math.abs(mx - x) + Math.abs(my - y);
     if (residual < 0.006 || reduced.matches) slowFrames = 0;
     else if (previousTime && now - previousTime > 34) slowFrames++;
     previousTime = residual > 0.001 ? now : 0;
-    if (t < 27.83 && white < 1) scene?.draw(t, x, y, slowFrames >= 2);
-    if (residual > 0.001) schedule();
+    const idle = !!scene && t < 3.35 && !reduced.matches;
+    if (scene && t < 27.83 && white < 1) {
+      const seconds = (now - start) / 1000;
+      const age = skipped ? Math.max(7, seconds) : seconds;
+      const animating = idle && age < 6.5;
+      if (
+        !idle ||
+        residual > 0.001 ||
+        animating ||
+        now - lastDraw >= 1000 / 24
+      ) {
+        scene.draw(t, x, y, slowFrames >= 2, reduced.matches ? 8 : age);
+        lastDraw = now;
+      }
+    }
+    if (residual > 0.001 || idle) schedule();
   }
   function schedule() {
     if (!frame && !disposed) frame = requestAnimationFrame(update);
@@ -89,7 +126,9 @@ export function animate(root: HTMLElement) {
       schedule();
     }
   }
+  let layoutDirty = true;
   function resize() {
+    layoutDirty = true;
     scene?.resize();
     t = progress();
     schedule();
@@ -115,6 +154,8 @@ export function animate(root: HTMLElement) {
   window.addEventListener("scroll", schedule);
   window.addEventListener("resize", resize);
   window.addEventListener("pointermove", pointer);
+  document.addEventListener("visibilitychange", schedule);
+  reduced.addEventListener("change", schedule);
   canvas.addEventListener("webglcontextrestored", resize);
   return () => {
     disposed = true;
@@ -123,6 +164,8 @@ export function animate(root: HTMLElement) {
     window.removeEventListener("scroll", schedule);
     window.removeEventListener("resize", resize);
     window.removeEventListener("pointermove", pointer);
+    document.removeEventListener("visibilitychange", schedule);
+    reduced.removeEventListener("change", schedule);
     canvas.removeEventListener("webglcontextrestored", resize);
   };
 }

@@ -1,0 +1,353 @@
+.construction {
+  inset: 0;
+  z-index: 18;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(90deg, #05070a, black 18% 82%, #05070a);
+  animation: openLens 1s 1.64s both;
+}
+.construction svg {
+  width: min(32.25vw, 53svh);
+  position: absolute;
+  left: 50%;
+  top: 42.6%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  stroke: #e2e6ec;
+  animation: expandPlan 1.25s 0.72s both;
+}
+.construction path,
+.construction circle {
+  stroke-width: 0.75;
+  vector-effect: non-scaling-stroke;
+}
+.construction .guides {
+  opacity: 0.42;
+  animation: guideIn 1.98s both;
+}
+.construction .outlineX {
+  stroke-dasharray: 1;
+  animation: traceX 0.95s 0.42s both;
+}
+.construction .axis {
+  animation: traceX 0.35s 1.06s both;
+  stroke-dasharray: 38;
+}
+.construction span {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  white-space: nowrap;
+  font: 11px var(--mono);
+  animation: captionIn 1.48s both;
+}
+@keyframes guideIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  30%,
+  65% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0.08;
+  }
+}
+@keyframes expandPlan {
+  to {
+    transform: translate(-50%, -53%) scale(1.28);
+  }
+}
+@keyframes traceX {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.68;
+  }
+}
+@keyframes captionIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  20%,
+  72% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -5px);
+  }
+}
+@keyframes openLens {
+  0% {
+    background-color: black;
+  }
+  60% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.stage:not(.skip) header,
+.stage:not(.skip) .introText,
+.stage:not(.skip) .news,
+.stage:not(.skip) .scroll {
+  animation: heroEnter 0.65s 2.32s both;
+}
+.stage:not(.skip) .introText {
+  animation-delay: 2.48s;
+}
+.stage:not(.skip) .news {
+  animation-delay: 2.55s;
+}
+.stage:not(.skip) .scroll {
+  animation-delay: 2.65s;
+}
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.stage.skip .construction {
+  display: none;
+}
+.introText:before,
+.offer:before,
+.stage .demand:before {
+  content: "";
+  position: absolute;
+  inset: -46px -6% -40px -6vw;
+  z-index: -1;
+  background: linear-gradient(90deg, #05070add, #05070a90 55%, transparent);
+  pointer-events: none;
+}
+.introText,
+.offer,
+.stage .demand {
+  isolation: isolate;
+}
+.introText p,
+.news a,
+.offer p {
+  font-weight: 500;
+}
+.introText p {
+  font-size: 15px;
+  letter-spacing: 0.006em;
+}
+.news a {
+  font-size: 13px;
+  font-weight: 600;
+}
+.news {
+  background: #05070ad1;
+}
+.stage .scroll:after {
+  background: linear-gradient(#8496a350, #25e1f6, #8496a350);
+  background-size: 100% 250%;
+  animation: pulseLine 2.2s linear infinite;
+}
+@keyframes pulseLine {
+  from {
+    background-position: 0 170%;
+  }
+  to {
+    background-position: 0 -65%;
+  }
+}
+.offer,
+.stage .demand {
+  left: 5%;
+  bottom: 12%;
+  width: min(599px, 53%);
+  padding: 0;
+  top: auto;
+  background: none;
+}
+.offer h2 {
+  font-size: clamp(36px, 4.4vw, 68px);
+  line-height: 1.02;
+}
+.offer p {
+  margin-top: 22px;
+  max-width: 445px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #d6dde3;
+}
+.offer p:last-of-type {
+  max-width: 369px;
+  font-size: 13px;
+  color: #aab7c0;
+  margin-top: 26px;
+}
+.disciplines {
+  display: flex;
+  gap: 26px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.disciplines small {
+  padding-top: 10px;
+  border-top: 1px solid #536069;
+  color: #d6dde3;
+  font-size: 10px;
+  letter-spacing: 0.19em;
+}
+.disciplines small:first-child {
+  border-color: var(--orange);
+}
+.disciplines small:nth-child(2) {
+  border-color: var(--blue);
+}
+.offer .pill {
+  margin-top: 28px;
+  letter-spacing: 0.16em;
+}
+@media (max-width: 800px) {
+  .offer a.pill {
+    text-align: left;
+    justify-content: flex-start;
+    padding-inline: 26px;
+  }
+  .offer .disciplines {
+    gap: 10px 14px;
+  }
+  .offer .disciplines small {
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+}
+.stage .demand {
+  width: min(351px, 45%);
+  font: 600 clamp(22px, 2.1vw, 32px)/1.3 var(--display);
+  letter-spacing: -0.02em;
+  color: #d6dde3;
+  bottom: 17%;
+}
+.stage .demand p {
+  margin: 18px 0;
+}
+.stage .demand small {
+  margin-top: 34px;
+  border-top: 1px solid;
+  padding-top: 14px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+@media (min-width: 801px) and (min-height: 970px) {
+  .offer {
+    bottom: 22%;
+  }
+}
+@media (max-width: 800px) {
+  .construction svg {
+    width: min(87vw, 52svh);
+  }
+  .construction span {
+    font-size: 10px;
+  }
+  .introText p {
+    font-size: 14px;
+  }
+  .offer,
+  .stage .demand {
+    left: 6%;
+    width: 88%;
+    max-width: none;
+    bottom: 14%;
+  }
+  .offer h2 {
+    font-size: 34px;
+  }
+  .offer p:last-of-type {
+    font-size: 15px;
+    max-width: 426px;
+  }
+  .disciplines {
+    gap: 12px 20px;
+  }
+  .disciplines small {
+    font-size: 11px;
+  }
+  .offer .pill {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    min-height: 46px;
+    height: auto;
+    padding: 14px 22px;
+    text-align: center;
+    max-width: 100%;
+  }
+  .stage .demand {
+    bottom: 50%;
+    transform: translateY(50%);
+    font-size: 22px;
+  }
+}
+@media (max-height: 725px) {
+  .offer h2 {
+    font-size: clamp(26px, 4vw, 38px);
+  }
+  .offer p,
+  .offer p:last-of-type {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .offer .pill,
+  .disciplines {
+    margin-top: 18px;
+  }
+  .offer p:last-of-type {
+    display: none;
+  }
+}
+@media (max-height: 550px) {
+  .offer {
+    bottom: 11%;
+    width: 84%;
+  }
+  .offer h2 {
+    font-size: 23px;
+  }
+  .offer p {
+    max-width: 100%;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .offer .pill {
+    height: 32px;
+    font-size: 10px;
+  }
+  .disciplines,
+  .offer .pill {
+    margin-top: 9px;
+  }
+  .disciplines small {
+    font-size: 8px;
+    padding-top: 4px;
+  }
+  .stage .demand {
+    font-size: 17px;
+    width: 63%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .construction {
+    display: none;
+  }
+}

@@ -84,7 +84,6 @@ canvas,
 .light,
 .hero,
 .service,
-.loader,
 .flare {
   inset: 0;
   width: 100%;
@@ -246,47 +245,6 @@ header .pill {
   width: 1px;
   height: 44px;
   background: #ffffff55;
-}
-.loader {
-  z-index: 20;
-  background: black;
-  animation: fade 1s 1.65s forwards;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-}
-.loader svg {
-  width: min(42vw, 70vh);
-  fill: none;
-  stroke: #fff7;
-  stroke-width: 0.2;
-  stroke-dasharray: 400;
-  animation: draw 1.5s both;
-}
-.loader i {
-  position: absolute;
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: repeating-conic-gradient(#fff 0 42deg, #000 90deg 120deg);
-  box-shadow: 0 0 30px #fff4;
-  animation: spin 1.2s linear infinite;
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 400;
-  }
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes fade {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
 }
 [data-pane]:not(.hero) {
   visibility: hidden;
@@ -830,9 +788,6 @@ header .pill {
   .cognexa h2 {
     font-size: 16vw;
   }
-  .loader svg {
-    width: 84vw;
-  }
 }
 @media (max-height: 730px) {
   .tool {
@@ -894,9 +849,6 @@ header .pill {
   * {
     transition: none !important;
     animation: none !important;
-  }
-  .loader {
-    display: none;
   }
 }
 @media (min-width: 801px) {

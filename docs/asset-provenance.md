@@ -6,3 +6,7 @@
 - Archivo Variable, Inter Variable and IBM Plex Mono are served from the Fontsource packages listed in package.json. Their SIL Open Font License texts are packaged with the fonts.
 - Brand names, visible labels, project names and selected editorial wording come from the assessment and the rendered reference. Some descriptions are condensed. No rights to third-party marks are claimed.
 - Chromium screenshots, recordings, rendered measurements and comparisons are local QA evidence only. They are excluded from source control and deployment. The app makes no automatic requests to Position Xero. External anchors let visitors follow the public destinations.
+
+## Hero rendering
+
+The construction drawing is hand-authored SVG. The LED wall uses local canvas drawing and the XERO lettering uses geometric distance functions in an original shader. Reference screenshots are local QA material only. No captured frames are shipped as textures.

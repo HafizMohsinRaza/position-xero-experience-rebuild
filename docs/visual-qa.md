@@ -1,5 +1,22 @@
 # Visual QA
 
+## Production results
+
+The final deployment was compared with the reference at 21 equally spaced scroll positions per viewport. Means give equal weight to each frame, excluding load, menu and additional interaction images. All values are percentages of differing pixels.
+
+| Viewport | Hero | 20% scroll | 40% scroll | 90% scroll | Footer | Mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1280 × 800 | 34.01 | 40.86 | 11.06 | 6.79 | 22.32 | 24.15 |
+| 1024 × 768 | 34.96 | 44.22 | 6.63 | 10.86 | 25.86 | 23.31 |
+| 390 × 844 | 26.56 | 25.43 | 11.64 | 14.05 | 5.80 | 21.51 |
+| 844 × 390 | 39.38 | 26.69 | 9.73 | 36.54 | 15.57 | 23.86 |
+
+Moving the diagonal transition later reduced the 390px difference at 25% scroll from 90.38% to 44.02% in successive deployed runs. A two-column layout for mid-sized screens brought the 844 × 390 mean down from 37.44% to 23.86%. Local tablet comparisons improved from 28.82% to 26.04% at 768 × 1024 and 32.83% to 26.96% at 820 × 1180. At 1024 × 1366 the local mean worsened from 21.57% to 26.62% after revising portrait spacing and timing. Its earlier layout was about 1539px shorter than the reference. The revised spacing brings the overall height closer but does not match all states.
+
+The local matrix spans multiple iterations. Only the four rows above are final production runs. Machine-readable results are in qa/reports/production.json, local.json, tablet.json and semantic.json. The last file records crops as well as whole-screen comparisons. The hero scene region differed by 52.49% on desktop and 64.47% on mobile. The headline regions differed by 12.81% and 29.43%, including the changing background. Using chapter navigation to compare corresponding content yielded 22.33% for Proof, 13.32% for Position Zero, 11.06% for Calculator, 19.34% for Method and 26.32% for Services on desktop. The mobile calculator differed by 9.69%. Use qa/semantic for side-by-side evidence from these checks.
+
+## Development passes
+
 Chromium at DPR 1. The reference runs WebGL with software rendering enabled. PNGJS and Pixelmatch compare the whole frame with threshold 0.1 and include antialiasing. No area is masked. A percentage is the proportion of pixels exceeding that threshold, not a similarity score. Animated states can change between captures, particularly on software WebGL. Video and a browser settling delay do not guarantee a matching frame.
 
 | Viewport and state | First difference | Second difference | Changes and remaining differences |

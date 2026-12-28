@@ -3,4 +3,8 @@ Initialized Git and verified WebGL2. Recorded desktop and mobile motion. Capture
 
 Implemented the two routes, shader, extruded mark, project carousel, mobile drawer, calculator, service sections, articles and footer. Corrected glass luminance, type sizes, panel overlap, timing and section heights in successive passes. See visual-qa.md for numbers.
 
-Chromium integration tests passed at four sizes, including the forced fallback. The first production build passed. A separate Vercel project was linked. Pending final deployment checks, additional browsers and matrix coverage. GitHub publication was not authorized.
+The production build, lint and strict type checks passed. Deployed app commit 3180bdf to [Vercel](https://position-xero-experience-rebuild.vercel.app/experience). Verified anonymous HTTP 200 responses, noindex metadata and noindex, nofollow, noarchive response headers on both routes. No GitHub publication was authorized.
+
+Chromium, Firefox and WebKit passed at 1280 × 800, 1024 × 768, 390 × 844 and 320 × 568, including calculator endpoints, keyboard steps, reverse and forward jumps, refresh and a forced reduced-motion WebGL fallback at 320px. A separate Chromium run tested all six chapter buttons, pointer motion, hover, touch scrolling, mobile menu, Escape, slider tap, rotation and footer disclosure. No runtime or failed HTTP response errors surfaced in the interaction run.
+
+Captured 357 reference and 357 local scroll checkpoints across all 17 sizes during development. Compared the final deployment at 84 checkpoints across four sizes. Rechecked the tablet layout separately. Full-resolution local evidence is excluded from Git. See visual-qa.md for remaining differences. Fine-grained matching of every intermediate frame, complete external destination validation, physical device testing and long-duration memory testing remain open. The assessment does not meet pixel parity.

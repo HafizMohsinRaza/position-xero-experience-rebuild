@@ -23,10 +23,11 @@ try {
       (mode === "reference"
         ? "https://www.positionxero.com"
         : process.env.BASE_URL || "http://localhost:3000") + "/experience",
-      { waitUntil: "domcontentloaded", timeout: 90000 },
+      { waitUntil: "domcontentloaded", timeout: 180000 },
     );
     const shot = (n) =>
       p.screenshot({
+        caret: "initial",
         path: dir + "/" + size + "-" + n + ".png",
         timeout: 90000,
       });

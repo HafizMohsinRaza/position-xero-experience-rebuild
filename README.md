@@ -1,5 +1,7 @@
 # Position Xero experience rebuild
 
+[Live demonstration](https://position-xero-experience-rebuild.vercel.app/experience) · [Root route](https://position-xero-experience-rebuild.vercel.app/)
+
 An independent technical assessment built with Next.js App Router, React, strict TypeScript, Three.js, GLSL and CSS. Both / and /experience render the experience. Codex assisted with the implementation, browser inspection, comparison and documentation.
 
 ## Local setup
@@ -20,6 +22,8 @@ Run `npm run lint`, `npm run typecheck`, `npm run test:e2e` and `npm run test:ca
 Run `npm run capture:reference`, `npm run capture:local` and `npm run compare:visual`. Append `-- 1280x800 390x844` to either capture command for a subset. Set VIDEO=1 for recordings. Set BASE_URL to override the local origin. Captures, recordings, measurements and reports remain under the ignored qa directory.
 
 ## Deployment
+
+Run `node scripts/interactions.mjs` for the navigation, touch and footer checks. Run `node scripts/summary.mjs local` after comparison to summarize the 21 scroll frames per size.
 
 Use a separate Vercel project. After checking the linked project, run `npx vercel --prod`. Set BASE_URL to the returned public origin and run `npm run verify:deployment`. Metadata and the global X-Robots-Tag header request exclusion from search. Crawlers can read these instructions. No sitemap, tracking or canonical URL is configured. Noindex is not access control.
 

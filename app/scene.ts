@@ -36,12 +36,21 @@ float val=line*.067+ink*(.1+noise*.063)*smoothstep(.1,.75,abs(q.x));
 if(glass>.5){
 val+=pow(abs(sin(q.x*18.+q.y*2.+phase+sin(q.y*12.)*.32)),8.)*.3+noise*.18+.38*pow(1.-abs(normalize(norm).z),2.);
 val+=ink*.14;}
-vec2 z=(q-vec2(0.,aspect<.85?.03:.061))*4.61/min(aspect*(aspect<.85?.69:.775),1.65)+vec2(2.3,.5);
+float span = aspect>2. ? 1.155 : min(aspect*(aspect<.85?.69:.775),1.65);
+vec2 z=(q-vec2(0.,aspect<.85?.03:.061))*4.61/span+vec2(2.3,.5);
 float mark=logo(z)*zoom;
 val+=mark*1.35;
 vec3 c=vec3(val)+vec3(.005,.01,.016)*max(0.,-p.y*3.);
 c+=vec3(.0,.21,.25)*smoothstep(.1,1.6,phase)*(1.-smoothstep(2.,4.,phase))*exp(-6.*length(p));
 if(aspect<1.5)c=mix(c*.42+vec3(0.,.66,.74)*exp(-6.*length(p+vec2(.1,0.)))*(.35+glass),vec3(1.),clamp(mark,0.,1.));
+float gallery=smoothstep(2.7,3.5,phase)*(1.-smoothstep(9.8,10.5,phase));
+if(gallery>0.){
+  vec3 tint=.5+.5*cos(vec3(0.,2.,4.)+phase*2.3);
+  float sparkle=rand(floor((q+sin(q.yx*38.)*.014)*21.));
+  float band=pow(abs(sin(q.y*21.+phase+sin(q.x*30.)*.18)),6.);
+  vec3 reflection=mix(tint,vec3(.9),step(.54,sparkle))*sparkle*band;
+  c=mix(c,c*.34+glass*(reflection*.72+noise*.07+.036)+tint*.052*exp(-length(p)*3.),gallery);
+}
 gl_FragColor=vec4(c,1.);
 }`;
 export function createScene(canvas: HTMLCanvasElement) {
@@ -111,7 +120,10 @@ export function createScene(canvas: HTMLCanvasElement) {
       shared.phase.value = t;
       shared.zoom.value = 1 - T.MathUtils.smoothstep(t, 2.2, 3.8);
       const a = camera.aspect,
-        s = Math.min(a * (a < 0.85 ? 0.915 : a < 1.5 ? 0.57 : 0.545), 1.22);
+        s =
+          a > 2
+            ? 0.82
+            : Math.min(a * (a < 0.85 ? 0.915 : a < 1.5 ? 0.57 : 0.545), 1.22);
       camera.position.set(
         x * 0.025,
         y * 0.02,
@@ -121,7 +133,11 @@ export function createScene(canvas: HTMLCanvasElement) {
       crystal.visible = t < 10;
       crystal.scale.setScalar(s);
       crystal.position.y = a < 0.85 ? -0.012 : -0.024;
-      crystal.rotation.set(y * 0.13, x * 0.21 + Math.max(t - 1.8, 0) * 0.52, 0);
+      crystal.rotation.set(
+        y * 0.13,
+        x * 0.21 + Math.sin(Math.max(t - 1.8, 0) * 1.3) * 0.32,
+        0,
+      );
       renderer.render(scene, camera);
     },
     dispose() {

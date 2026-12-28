@@ -1149,13 +1149,80 @@ header .pill {
 .preview:hover {
   filter: brightness(1.12);
 }
+@media (min-width: 801px) and (max-height: 500px) {
+  .introText {
+    transform: none;
+  }
+  .introText h1 {
+    margin: 16px 0;
+  }
+  .news {
+    display: none;
+  }
+}
 .preview {
   transition: filter 0.3s;
 }
 .calc input {
   height: 18px;
+  background-image: linear-gradient(
+    to right,
+    var(--orange) var(--fill),
+    #dadde0 0
+  );
   background-size: 100% 2px !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
   margin: 8px auto 2px;
+}
+@media (max-width: 800px) and (min-height: 551px) {
+  header {
+    top: 23px;
+  }
+  .introText {
+    bottom: 100px;
+  }
+  .scroll {
+    bottom: 76px;
+  }
+  .drawer a {
+    line-height: 21px;
+  }
+}
+@media (max-width: 800px) and (min-height: 551px) and (max-height: 700px) {
+  .introText h1 {
+    font-size: 36px;
+    margin: 10px 0;
+  }
+  .introText .pill {
+    margin-top: 14px;
+  }
+}
+.art0 {
+  background: #020306;
+  text-align: center;
+}
+.art0 .art {
+  transform: rotate(-30deg);
+  opacity: 0.4;
+  inset: 0;
+  margin: auto;
+  background: radial-gradient(#354eff 1px, transparent 1px) 0 0/8px 8px;
+  mask-image: radial-gradient(ellipse, black, transparent 69%);
+}
+.art0 h2 {
+  margin: 5% auto 12%;
+  font-weight: 500;
+  background: linear-gradient(150deg, white 45%, #1543ff 65%, #7259ff);
+  background-clip: text;
+  color: transparent;
+}
+.art0 b {
+  font: 10px var(--mono);
+  color: #3854dd;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.art0 span {
+  color: black;
 }

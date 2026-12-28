@@ -29,12 +29,12 @@ export default function Calculator() {
             max={max}
             step={step}
             value={values[i]}
-            style={{
-              background:
-                "linear-gradient(to right,var(--orange) " +
-                (100 * (values[i] - min)) / (max - min) +
-                "%,#dadde0 0)",
-            }}
+            style={
+              {
+                "--fill":
+                  ((100 * (values[i] - min)) / (max - min)).toFixed(4) + "%",
+              } as React.CSSProperties
+            }
             onChange={(e) => set(values.with(i, +e.target.value))}
           />
           <span>

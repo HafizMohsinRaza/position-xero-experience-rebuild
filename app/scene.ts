@@ -109,10 +109,11 @@ export function createScene(canvas: HTMLCanvasElement) {
   geometry.center();
   const crystal = new T.Mesh(geometry, surface(1));
   scene.add(wall, crystal);
+  let quality = 1;
   function resize() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6, 1800 / w));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6, 1800 / w) * quality);
     renderer.setSize(w, h, false);
     renderer.getDrawingBufferSize(size);
     camera.aspect = shared.aspect.value = w / h;
@@ -121,7 +122,13 @@ export function createScene(canvas: HTMLCanvasElement) {
   resize();
   return {
     resize,
-    draw(t: number, x: number, y: number) {
+    draw(t: number, x: number, y: number, movingSlowly: boolean) {
+      // Reduce fragment load only during sequences of slow frames.
+      const requested = movingSlowly ? 0.62 : 1;
+      if (quality !== requested) {
+        quality = requested;
+        resize();
+      }
       shared.phase.value = t;
       shared.zoom.value = 1 - T.MathUtils.smoothstep(t, 2.2, 3.8);
       const a = camera.aspect,

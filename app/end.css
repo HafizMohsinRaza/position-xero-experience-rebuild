@@ -306,3 +306,114 @@ footer small,
     row-gap: 32px;
   }
 }
+@media (min-width: 701px) and (max-width: 900px) {
+  .details {
+    width: 90%;
+    padding: 14svh 0 10svh;
+  }
+  .details section + section {
+    margin-top: 12svh;
+  }
+  .cards:not(.group4),
+  .group4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .details .group1,
+  .details .group5 {
+    row-gap: 32px;
+  }
+  .cards > a {
+    min-height: 214px;
+  }
+  .group6 > a {
+    min-height: 445px;
+  }
+  .details .founders {
+    margin-top: 55px;
+  }
+  .details .monogram {
+    min-height: 64vw;
+  }
+  .details section:first-child {
+    min-height: clamp(1670px, 170svh, 1760px);
+  }
+  footer {
+    min-height: 756px;
+  }
+}
+@media (min-width: 801px) and (max-width: 900px) {
+  .last {
+    padding: 12svh 5%;
+    min-height: 100svh;
+  }
+  .last article {
+    max-width: 28vw;
+  }
+  .last h2 {
+    font-size: 28px;
+  }
+  .last i {
+    width: 20vw;
+    left: 50%;
+    top: 35%;
+  }
+  footer {
+    min-height: 480px;
+    padding: 45px 24px 24px;
+  }
+  .columns {
+    grid-template-columns: 100px 100px 175px 1fr;
+    gap: 24px;
+    margin-bottom: 26px;
+  }
+  .columns > *,
+  .columns .social {
+    gap: 14px;
+  }
+  .columns details[open] > * + * {
+    margin-top: 14px;
+  }
+  footer small {
+    margin-top: 20px;
+  }
+}
+@media (min-width: 901px) and (orientation: portrait) {
+  .details {
+    padding: 14svh 0 10svh;
+  }
+  .details section + section {
+    margin-top: 12svh;
+  }
+  .last {
+    min-height: 100svh;
+  }
+}
+@media (min-width: 701px) and (max-width: 800px) {
+  .group2 article {
+    min-height: 244px;
+  }
+  .details .group0 article {
+    min-height: 275px;
+  }
+  .details .group3 article {
+    min-height: 273px;
+  }
+}
+@media (min-width: 801px) and (max-width: 900px) and (max-height: 500px) {
+  .details .cards {
+    margin-top: 27px;
+    row-gap: 20px;
+  }
+  .details .cards > * {
+    padding-block: 21px;
+  }
+  .details section + section {
+    margin-top: 36px;
+  }
+  .last {
+    padding-block: 28px;
+  }
+  .last p {
+    margin: 12px 0;
+  }
+}

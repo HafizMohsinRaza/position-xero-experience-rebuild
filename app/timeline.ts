@@ -10,6 +10,8 @@ export function animate(root: HTMLElement) {
   );
   const light = root.querySelector<HTMLElement>(".light")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let previousTime = 0,
+    slowFrames = 0;
   let scene: ReturnType<typeof createScene>,
     disposed = false,
     frame = 0,
@@ -21,7 +23,7 @@ export function animate(root: HTMLElement) {
   function progress() {
     return scrollY / (root.offsetHeight / starts[6]);
   }
-  function update() {
+  function update(now: number) {
     frame = 0;
     const dest = progress(),
       snap = reduced.matches || Math.abs(dest - t) > 3;
@@ -70,9 +72,12 @@ export function animate(root: HTMLElement) {
       card.style.opacity = String(clamp(1.4 - Math.abs(offset) * 0.75));
       card.inert = Math.abs(offset) > 0.55;
     });
-    if (t < 27.83 && white < 1) scene?.draw(t, x, y);
-    if (Math.abs(t - dest) + Math.abs(mx - x) + Math.abs(my - y) > 0.001)
-      schedule();
+    const residual = Math.abs(t - dest) + Math.abs(mx - x) + Math.abs(my - y);
+    if (residual < 0.006 || reduced.matches) slowFrames = 0;
+    else if (previousTime && now - previousTime > 34) slowFrames++;
+    previousTime = residual > 0.001 ? now : 0;
+    if (t < 27.83 && white < 1) scene?.draw(t, x, y, slowFrames >= 2);
+    if (residual > 0.001) schedule();
   }
   function schedule() {
     if (!frame && !disposed) frame = requestAnimationFrame(update);

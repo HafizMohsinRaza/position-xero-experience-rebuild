@@ -131,7 +131,7 @@ export function animate(root: HTMLElement) {
         lastDraw = now;
       }
     }
-    const tracing = trail.draw(now, !reduced.matches && t < 1.37);
+    const tracing = trail.draw(now, !reduced.matches);
     if (residual > 0.001 || idle || tracing) schedule();
   }
   function schedule() {
@@ -139,7 +139,7 @@ export function animate(root: HTMLElement) {
   }
   function pointer(e: PointerEvent) {
     if (!reduced.matches && e.pointerType === "mouse") {
-      if (t < 1.37) trail.move(e.clientX, e.clientY);
+      trail.move(e.clientX, e.clientY);
       mx = e.clientX / innerWidth - 0.5;
       my = e.clientY / innerHeight - 0.5;
       schedule();

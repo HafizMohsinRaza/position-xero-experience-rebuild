@@ -38,7 +38,7 @@ try {
   });
   await p.waitForTimeout(1600);
   assert(!(await ink()));
-  for (const y of [145, 180, 400, 0]) {
+  for (const y of process.env.TRAIL_ONLY ? [] : [145, 180, 400, 0]) {
     await p.evaluate((y) => scrollTo(0, y), y);
     await p.waitForTimeout(1800);
     assert(
@@ -50,6 +50,29 @@ try {
     await p.screenshot({ path: "qa/motion/" + y + ".png" });
   }
   assert(await p.locator(".hero").isVisible());
+  for (const percent of [6, 15, 37, 48, 62, 86, 99]) {
+    await p.evaluate((value) => {
+      scrollTo(
+        0,
+        ((document.documentElement.scrollHeight - innerHeight) * value) / 100,
+      );
+    }, percent);
+    await p.waitForTimeout(1400);
+    assert(!(await ink()));
+    await p.mouse.move(200 + percent * 3, 260);
+    await p.waitForFunction(() => {
+      const c = document.querySelector(".binary");
+      return (
+        c.getBoundingClientRect().top === 0 &&
+        c
+          .getContext("2d")
+          .getImageData(0, 200, 900, 120)
+          .data.some((v) => v > 0)
+      );
+    });
+    console.log("Trail active at", percent);
+  }
+  await p.waitForTimeout(1400);
   await p.emulateMedia({ reducedMotion: "reduce" });
   await p.mouse.move(100, 180);
   await p.waitForTimeout(250);

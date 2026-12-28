@@ -45,6 +45,9 @@ export function binaryTrail(canvas: HTMLCanvasElement) {
     ctx.clearRect(0, 0, w, h);
     ctx.scale(ratio, ratio);
     ctx.font = "bold 12px monospace";
+    // Keep the cyan strokes readable on white panels and project imagery.
+    ctx.strokeStyle = "rgba(0, 42, 71, .8)";
+    ctx.lineWidth = 2;
     for (const [key, cell] of cells) {
       const age = Math.max(0, now - cell.birth);
       const t = age / (440 + cell.seed * 490);
@@ -54,11 +57,10 @@ export function binaryTrail(canvas: HTMLCanvasElement) {
       }
       ctx.globalAlpha = (1 - t) ** 1.6;
       ctx.fillStyle = cell.seed > 0.75 ? "#d7fcff" : "#21e5fc";
-      ctx.fillText(
-        String(Math.floor(cell.seed * 37 + age / 95) % 2),
-        cell.x,
-        cell.y - 12 * t,
-      );
+      const digit = String(Math.floor(cell.seed * 37 + age / 95) % 2);
+      const top = cell.y - 12 * t;
+      ctx.strokeText(digit, cell.x, top);
+      ctx.fillText(digit, cell.x, top);
     }
     return cells.size > 0;
   }

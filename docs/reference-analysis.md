@@ -1,0 +1,6 @@
+# Rendered reference
+Chromium with WebGL2, 1280 × 800 at DPR 1. The intro draws construction lines around an X with a central bright vortex. The settled scene fills the screen. A white angular XERO spans x144–1136 and y244–459 behind a rough refracting X at x288–992 and y112–728. A curved grid carries dim tiled type. The camera appears frontal. Optical constants and camera lens cannot be measured directly.
+
+Header spans x50–1230 at y40. IBM Plex Mono navigation uses 11px with 1.76px tracking. Hero title is Archivo 700 at 47.36px with equal leading and -0.947px tracking. Inter supporting text is 15/24. News is bottom right. Scroll introduces a dark demand panel, six bottom progress labels and perspective project planes moving right to left in front of the X. A diagonal white wipe leads into Position Zero, the calculator and three columns for the first 90 days. Dark service imagery follows. Rapid jumps can leave overlapping layers during settling.
+
+Scroll spacers start at 0, 900, 2980, 8020, 9140, 9940, 11620, 13700, 15140, 16340, 17140 and 20740. Normal content begins at 22260 with 1080px inner width, 32px gutters, 96px vertical gaps. CTA starts at 28019 and footer at 28646. Total 29059. Measurements including font metrics, links, controls and section rectangles are stored locally in qa/measurements. Range steps are 250, 1, 1.
